@@ -147,68 +147,96 @@
 <div id="footer-text">im so lucky to have u btw :3</div>
 
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
 
 <style>
 body {
   margin: 0;
   height: 100vh;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
-  transition: 0.5s;
+  transition: background 1s ease;
 }
 
-/* Sabah teması */
+/* SABAH */
 .morning {
-  background: linear-gradient(to top, #ffeaa7, #81ecec);
+  background: linear-gradient(to top, #ffeaa7, #74b9ff);
+}
+
+/* GECE */
+.night {
+  background: radial-gradient(circle at bottom, #0f2027, #020111 80%);
+}
+
+/* YAZI */
+.text {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  letter-spacing: 2px;
+  color: white;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: textReveal 2s ease forwards;
+}
+
+/* Sabah yazı rengi */
+.morning .text {
   color: #2d3436;
 }
 
-/* Gece teması */
-.night {
-  background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
-  color: #dfe6e9;
-}
-
 /* Yazı animasyonu */
-.text {
-  font-size: 42px;
-  text-align: center;
-  opacity: 0;
-  animation: fadeIn 2s ease forwards;
-}
-
-@keyframes fadeIn {
-  to {
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
     opacity: 1;
-    transform: translateY(-10px);
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Yıldızlar */
-.star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: white;
-  border-radius: 50%;
-  animation: twinkle 2s infinite alternate;
+/* Glow efekti (gece) */
+.night .text {
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.8),
+    0 0 20px rgba(255,255,255,0.6),
+    0 0 40px rgba(255,255,255,0.4);
 }
 
+/* YILDIZ */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  opacity: 0;
+  animation: twinkle infinite alternate;
+}
+
+/* Twinkle animasyonu */
 @keyframes twinkle {
-  from { opacity: 0.2; }
-  to { opacity: 1; }
+  0% {
+    opacity: 0.1;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="text" id="message"></div>
 
 <script>
@@ -218,18 +246,28 @@ const message = document.getElementById("message");
 
 if (hour >= 6 && hour < 18) {
   body.classList.add("morning");
-  message.innerText = "Günaydın ☀️";
+  message.innerText = "Good Morning ☀️";
 } else {
   body.classList.add("night");
-  message.innerText = "İyi geceler 🌙";
+  message.innerText = "Good Night 🌙";
 
-  // yıldız oluşturma
-  for (let i = 0; i < 80; i++) {
-    let star = document.createElement("div");
+  // PROFESYONEL yıldız sistemi
+  const starCount = 120;
+
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
     star.className = "star";
+
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
     star.style.top = Math.random() * 100 + "vh";
     star.style.left = Math.random() * 100 + "vw";
-    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+
+    star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    star.style.animationDelay = (Math.random() * 5) + "s";
+
     document.body.appendChild(star);
   }
 }
