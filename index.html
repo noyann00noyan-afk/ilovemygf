@@ -145,3 +145,95 @@
 </html>
 
 <div id="footer-text">im so lucky to have u btw :3</div>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  transition: 0.5s;
+}
+
+/* Sabah teması */
+.morning {
+  background: linear-gradient(to top, #ffeaa7, #81ecec);
+  color: #2d3436;
+}
+
+/* Gece teması */
+.night {
+  background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+  color: #dfe6e9;
+}
+
+/* Yazı animasyonu */
+.text {
+  font-size: 42px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+
+/* Yıldızlar */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="text" id="message"></div>
+
+<script>
+const hour = new Date().getHours();
+const body = document.body;
+const message = document.getElementById("message");
+
+if (hour >= 6 && hour < 18) {
+  body.classList.add("morning");
+  message.innerText = "Günaydın ☀️";
+} else {
+  body.classList.add("night");
+  message.innerText = "İyi geceler 🌙";
+
+  // yıldız oluşturma
+  for (let i = 0; i < 80; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+    document.body.appendChild(star);
+  }
+}
+</script>
+
+</body>
+</html>
